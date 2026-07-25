@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+        Hands-on 4: Single country bean (India) for displayCountry() demonstration.
+        The bean tag defines a Spring-managed object.
+          - id: unique identifier for this bean
+          - class: fully qualified class name
+          - property: sets a field value via the setter method
+            - name: the property/field name
+            - value: the value to inject
+    -->
+    <bean id="country" class="com.cognizant.springlearn.Country">
+        <property name="code" value="IN" />
+        <property name="name" value="India" />
+    </bean>
+
+    <!--
+        Hands-on 6: Individual country beans for all four countries.
+        Each bean represents one country with its ISO code and name.
+    -->
+    <bean id="in" class="com.cognizant.springlearn.Country">
+        <property name="code" value="IN" />
+        <property name="name" value="India" />
+    </bean>
+
+    <bean id="us" class="com.cognizant.springlearn.Country">
+        <property name="code" value="US" />
+        <property name="name" value="United States" />
+    </bean>
+
+    <bean id="de" class="com.cognizant.springlearn.Country">
+        <property name="code" value="DE" />
+        <property name="name" value="Germany" />
+    </bean>
+
+    <bean id="jp" class="com.cognizant.springlearn.Country">
+        <property name="code" value="JP" />
+        <property name="name" value="Japan" />
+    </bean>
+
+    <!--
+        Hands-on 6: ArrayList of Country beans.
+        Uses constructor-arg with <list> to create an ArrayList.
+        <ref> references another bean by its id attribute.
+    -->
+    <bean id="countryList" class="java.util.ArrayList">
+        <constructor-arg>
+            <list>
+                <ref bean="in" />
+                <ref bean="us" />
+                <ref bean="de" />
+                <ref bean="jp" />
+            </list>
+        </constructor-arg>
+    </bean>
+
+</beans>
